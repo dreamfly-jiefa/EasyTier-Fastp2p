@@ -15,7 +15,7 @@
 
 [简体中文](/README_CN.md) | [English](/README.md)
 
-> ✨ 一个由 Rust 和 Tokio 驱动的简单、安全、去中心化的异地组网方案
+> ✨ 一个由 Rust 和 Tokio 驱动的简单、安全、去中心化的虚拟专用网络方案
 
 <p align="center">
 <img src="assets/config-page.png" width="300" alt="配置页面">
@@ -28,23 +28,23 @@
 
 ### 核心特性
 
-- 🔒 **去中心化**：节点平等且独立，无需中心化服务
-- 🚀 **易于使用**：支持通过网页、客户端和命令行多种操作方式
-- 🌍 **跨平台**：支持 Win/MacOS/Linux/FreeBSD/Android 和 X86/ARM/MIPS 架构
-- 🔐 **安全**：AES-GCM 或 WireGuard 加密，防止中间人攻击
+- 🔒 **去中心化**：节点平等且相互独立，无需中心化服务
+- 🚀 **易于使用**：支持网页、客户端和命令行等多种操作方式
+- 🌍 **跨平台**：支持 Win/MacOS/Linux/FreeBSD/Android 以及 X86/ARM/MIPS 架构
+- 🔐 **安全**：AES-GCM 或 WireGuard 加密，可防止中间人攻击
 
-### 高级功能
+### 高级能力
 
-- 🔌 **高效 NAT 穿透**：支持 UDP 和 IPv6 穿透，可在 NAT4-NAT4 网络中工作
-- 🌐 **子网代理**：节点可以共享子网供其他节点访问
-- 🔄 **智能路由**：延迟优先和自动路由选择，提供最佳网络体验
-- ⚡ **高性能**：整个链路零拷贝，支持 TCP/UDP/WSS/WG 协议
+- 🔌 **高效 NAT 穿透**：支持 UDP 与 IPv6 穿透，可在 NAT4-NAT4 网络中工作
+- 🌐 **子网代理**：节点可以共享子网，供其他节点访问
+- 🔄 **智能路由**：延迟优先与自动路由选择，带来最佳网络体验
+- ⚡ **高性能**：整条链路零拷贝，支持 TCP/UDP/WSS/WG 协议
 
 ### 网络优化
 
-- 📊 **UDP 丢包抗性**：KCP/QUIC 代理在高丢包环境下优化延迟和带宽
+- 📊 **抗 UDP 丢包**：KCP/QUIC 代理可在高丢包环境下优化延迟与带宽
 - 🔧 **Web 管理**：通过 Web 界面轻松配置和监控
-- 🛠️ **零配置**：静态链接的可执行文件，简单部署
+- 🛠️ **零配置**：静态链接的可执行文件，部署简单
 
 ## 快速开始
 
@@ -73,16 +73,16 @@ irm "https://github.com/EasyTier/EasyTier/blob/main/script/install.ps1?raw=true"
 cargo install --git https://github.com/EasyTier/EasyTier.git easytier
 ```
 
-通过 [cargo-binstall](https://github.com/cargo-bins/cargo-binstall) 安装预编译命令行工具（请指定已有 release 的版本）：
+使用 [cargo-binstall](https://github.com/cargo-bins/cargo-binstall) 安装预编译的命令行工具（需指定一个已存在的 release 版本）：
 ```bash
 cargo binstall --git https://github.com/EasyTier/EasyTier.git --version 2.6.4 easytier
 ```
 
-此方式使用仓库中的 metadata 安装 `easytier-core` 和 `easytier-cli`，不依赖 crates.io 发布。在 Windows 上，还需将对应 release ZIP 中的 DLL 和驱动文件复制到安装后的程序旁；binstall 只安装可执行文件。
+该方式使用仓库中的元数据安装 `easytier-core` 和 `easytier-cli`，与 crates.io 发布无关。在 Windows 上，还需将对应 release ZIP 中的 DLL 和驱动文件复制到已安装的程序旁；binstall 只安装可执行文件。
 
-[下载预编译文件](https://github.com/EasyTier/EasyTier/releases)（推荐，支持所有平台）
+[安装预编译二进制](https://github.com/EasyTier/EasyTier/releases)（推荐，支持所有平台）
 
-需要更小的可执行文件，可使用 [easytier-mini](https://github.com/EasyTier/easytier-mini)：支持基础 TCP/UDP 组网，功能范围与使用方式见其文档。
+如果需要更小的可执行文件，可尝试 [easytier-mini](https://github.com/EasyTier/easytier-mini)，它支持基础的 TCP/UDP 组网。支持的功能与使用方式请参阅其文档。
 
 [通过 Docker 安装](https://easytier.cn/guide/installation.html#%E5%AE%89%E8%A3%85%E6%96%B9%E5%BC%8F)
 
@@ -90,15 +90,15 @@ cargo binstall --git https://github.com/EasyTier/EasyTier.git --version 2.6.4 ea
 
 附加步骤：
 
-[一键注册系统服务](https://easytier.cn/guide/network/oneclick-install-as-service.html)（系统启动时自动后台运行）
+[一键注册系统服务](https://easytier.cn/guide/network/oneclick-install-as-service.html)（随系统启动自动在后台运行）
 
 ### 🚀 基本用法
 
 #### 使用共享节点快速组网
 
-EasyTier 支持使用共享节点快速组网。当您没有公网 IP 时，可以使用公共共享节点。节点会自动尝试 NAT 穿透并建立 P2P 连接。当 P2P 失败时，数据将通过共享节点中继。
+EasyTier 支持借助共享公共节点快速组网。当您没有公网 IP 时，可以使用 EasyTier 社区提供的免费共享节点。节点会自动尝试 NAT 穿透并建立 P2P 连接；当 P2P 失败时，数据会通过共享节点中继。
 
-使用共享节点时，每个进入网络的节点需要提供相同的 `--network-name` 和 `--network-secret` 参数作为网络的唯一标识符。
+使用共享节点时，每个加入网络的节点都需要提供相同的 `--network-name` 和 `--network-secret` 参数，作为该网络的唯一标识。
 
 以两个节点为例（请使用更复杂的网络名称以避免冲突）：
 
@@ -106,17 +106,17 @@ EasyTier 支持使用共享节点快速组网。当您没有公网 IP 时，可�
 
 ```bash
 # 以管理员权限运行
-sudo easytier-core -d --network-name abc --network-secret abc -p tcp://<共享节点IP>:11010
+sudo easytier-core -d --network-name abc --network-secret abc -p tcp://<SharedNodeIP>:11010
 ```
 
 2. 在节点 B 上运行：
 
 ```bash
 # 以管理员权限运行
-sudo easytier-core -d --network-name abc --network-secret abc -p tcp://<共享节点IP>:11010
+sudo easytier-core -d --network-name abc --network-secret abc -p tcp://<SharedNodeIP>:11010
 ```
 
-执行成功后，可以使用 `easytier-cli` 检查网络状态：
+执行成功后，可以使用 `easytier-cli` 查看网络状态：
 
 ```text
 | ipv4         | hostname       | cost  | lat_ms | loss_rate | rx_bytes | tx_bytes | tunnel_proto | nat_type | id         | version         |
@@ -134,18 +134,20 @@ ping 10.126.126.1
 ping 10.126.126.2
 ```
 
-注意：如果无法 ping 通，可能是防火墙阻止了入站流量。请关闭防火墙或添加允许规则。
+注意：如果无法 ping 通，可能是防火墙拦截了入站流量。请关闭防火墙或添加放行规则。
 
-为了提高可用性，您可以同时连接多个共享节点：
+为提高可用性，可以同时连接多个共享节点：
 
 ```bash
 # 连接多个共享节点
-sudo easytier-core -d --network-name abc --network-secret abc -p tcp://<公共节点IP>:11010 -p udp://<公共节点IP>:11010
+sudo easytier-core -d --network-name abc --network-secret abc -p tcp://<SharedNodeIP1>:11010 -p udp://<SharedNodeIP2>:11010
 ```
+
+网络建立成功后，可以方便地将其配置为开机自启。有关将 EasyTier 注册为系统服务的分步说明，请参阅[一键注册服务指南](https://easytier.cn/guide/network/oneclick-install-as-service.html)。
 
 #### 去中心化组网
 
-EasyTier 本质上是去中心化的，没有服务器和客户端的区分。只要一个设备能与虚拟网络中的任何节点通信，它就可以加入虚拟网络。以下是如何设置去中心化网络：
+EasyTier 本质上是去中心化的，没有服务器与客户端之分。只要一台设备能与虚拟网络中的任意节点通信，它就能加入该虚拟网络。以下是如何搭建去中心化网络：
 
 1. 启动第一个节点（节点 A）：
 
@@ -154,7 +156,7 @@ EasyTier 本质上是去中心化的，没有服务器和客户端的区分。�
 sudo easytier-core -i 10.144.144.1
 ```
 
-启动后，该节点将默认监听以下端口：
+启动后，该节点默认监听以下端口：
 - TCP：11010
 - UDP：11010
 - WebSocket：11011
@@ -165,7 +167,7 @@ sudo easytier-core -i 10.144.144.1
 
 ```bash
 # 使用第一个节点的公网 IP 连接
-sudo easytier-core -i 10.144.144.2 -p udp://第一个节点的公网IP:11010
+sudo easytier-core -i 10.144.144.2 -p udp://FIRST_NODE_PUBLIC_IP:11010
 ```
 
 3. 验证连接：
@@ -184,27 +186,27 @@ easytier-cli route
 easytier-cli node
 ```
 
-更多节点要加入网络，可以使用 `-p` 参数连接到网络中的任何现有节点：
+更多节点要加入网络，可使用 `-p` 参数连接网络中的任意现有节点：
 
 ```bash
-# 使用任何现有节点的公网 IP 连接
-sudo easytier-core -i 10.144.144.3 -p udp://任何现有节点的公网IP:11010
+# 使用任意现有节点的公网 IP 连接
+sudo easytier-core -i 10.144.144.3 -p udp://ANY_EXISTING_NODE_PUBLIC_IP:11010
 ```
 
 ### 🔍 高级功能
 
 #### 子网代理
 
-假设网络拓扑如下，节点 B 想要与其他节点共享其可访问的子网 10.1.1.0/24：
+假设网络拓扑如下，节点 B 希望将其可访问的子网 10.1.1.0/24 共享给其他节点：
 
 ```mermaid
 flowchart LR
 
-subgraph 节点 A 公网 IP 22.1.1.1
+subgraph Node A Public IP 22.1.1.1
 nodea[EasyTier<br/>10.144.144.1]
 end
 
-subgraph 节点 B
+subgraph Node B
 nodeb[EasyTier<br/>10.144.144.2]
 end
 
@@ -213,16 +215,16 @@ id1[[10.1.1.0/24]]
 nodea <--> nodeb <-.-> id1
 ```
 
-要共享子网，在启动 EasyTier 时添加 `-n` 参数：
+要共享子网，请在启动 EasyTier 时添加 `-n` 参数：
 
 ```bash
-# 与其他节点共享子网 10.1.1.0/24
+# 将子网 10.1.1.0/24 共享给其他节点
 sudo easytier-core -i 10.144.144.2 -n 10.1.1.0/24
 ```
 
-子网代理信息将自动同步到虚拟网络中的每个节点，每个节点将自动配置相应的路由。您可以验证子网代理设置：
+子网代理信息会自动同步到虚拟网络中的每个节点，各节点会自动配置相应路由。您可以这样验证子网代理是否生效：
 
-1. 检查路由信息是否已同步（proxy_cidrs 列显示代理的子网）：
+1. 检查路由信息是否已同步（proxy_cidrs 列会显示被代理的子网）：
 
 ```bash
 # 查看路由信息
@@ -231,27 +233,27 @@ easytier-cli route
 
 ![路由信息](/assets/image-3.png)
 
-2. 测试是否可以访问代理子网中的节点：
+2. 测试能否访问被代理子网中的节点：
 
 ```bash
-# 测试到代理子网的连通性
+# 测试到被代理子网的连通性
 ping 10.1.1.2
 ```
 
 #### WireGuard 集成
 
-EasyTier 可以作为 WireGuard 服务器，允许任何安装了 WireGuard 客户端的设备（包括 iOS 和 Android）访问 EasyTier 网络。以下是设置示例：
+EasyTier 可以作为 WireGuard 服务器，让任何装有 WireGuard 客户端的设备（包括 iOS 和 Android）接入 EasyTier 网络。以下是一个示例配置：
 
 ```mermaid
 flowchart LR
 
-ios[[iPhone<br/>已安装 WireGuard]]
+ios[[iPhone<br/>WireGuard Installed]]
 
-subgraph 节点 A 公网 IP 22.1.1.1
+subgraph Node A Public IP 22.1.1.1
 nodea[EasyTier<br/>10.144.144.1]
 end
 
-subgraph 节点 B
+subgraph Node B
 nodeb[EasyTier<br/>10.144.144.2]
 end
 
@@ -260,7 +262,7 @@ id1[[10.1.1.0/24]]
 ios <-.-> nodea <--> nodeb <-.-> id1
 ```
 
-1. 启动启用 WireGuard 门户的 EasyTier：
+1. 以启用 WireGuard 门户的方式启动 EasyTier：
 
 ```bash
 # 将一个 WireGuard 客户端注册为虚拟 peer 10.144.144.3
@@ -278,56 +280,54 @@ sudo easytier-core -i 10.144.144.1 \
 easytier-cli vpn-portal
 ```
 
-3. 如果输出配置中的 `Peer.Endpoint` 是通配地址，将其替换为 EasyTier
-   节点的公网 IP/域名后即可导入。`Interface.Address` 只是客户端本地地址，
-   可以改为任意 IPv4 地址；EasyTier 会把它转换成已注册的虚拟 peer 地址。
+3. 在输出的配置中，将通配的 `Peer.Endpoint` 替换为您的 EasyTier 节点公网
+   IP/域名后导入。`Interface.Address` 是该 WireGuard 客户端的本地地址，可改为任意
+   IPv4 地址；EasyTier 会将其转换为已注册的虚拟 peer 地址。
 
 #### 自建公共共享节点
 
-您可以运行自己的公共共享节点来帮助其他节点相互发现。公共共享节点只是一个普通的 EasyTier 网络（具有相同的网络名称和密钥），其他网络可以连接到它。
+您可以运行自己的公共共享节点，帮助其他节点相互发现。公共共享节点只是一个普通的 EasyTier 网络（使用相同的网络名称和密钥），其他网络可以连接到它。
 
-要运行公共共享节点：
+运行公共共享节点：
 
 ```bash
 # 公共共享节点无需指定 IPv4 地址
 sudo easytier-core --network-name mysharednode --network-secret mysharednode
 ```
 
-网络设置成功后，您可以轻松配置它以在系统启动时自动启动。请参阅 [一键注册服务指南](https://easytier.cn/en/guide/network/oneclick-install-as-service.html) 了解如何将 EasyTier 注册为系统服务。
-
 ## 相关项目
 
 - [ZeroTier](https://www.zerotier.com/)：用于连接设备的全球虚拟网络。
-- [TailScale](https://tailscale.com/)：旨在简化网络配置的 VPN 解决方案。
+- [TailScale](https://tailscale.com/)：旨在简化网络配置的 VPN 方案。
 
 ### 联系我们
 
 - 💬 **[Telegram 群组](https://t.me/easytier)**
-- 👥 **QQ 群**
+- 👥 **[QQ 群]**
   - 一群 [949700262](https://qm.qq.com/q/wFoTUChqZW)
   - 二群 [837676408](https://qm.qq.com/q/4V33DrfgHe)
   - 三群 [957189589](https://qm.qq.com/q/YNyTQjwlai)
 
 ## 许可证
 
-EasyTier 在 [LGPL-3.0](https://github.com/EasyTier/EasyTier/blob/main/LICENSE) 许可下发布。
+EasyTier 基于 [LGPL-3.0](https://github.com/EasyTier/EasyTier/blob/main/LICENSE) 发布。
 
 ## 使用规范
 
-请仅将 EasyTier 用于合法用途，并遵守适用的法律法规。使用者有责任确保其已获授权连接和管理相关网络与设备。
+请仅在合法用途下使用 EasyTier，并遵守适用的法律法规。您有责任确保已获授权连接和管理相关网络与设备。
 
 ## 赞助
 
-本项目的 CDN 加速和安全防护由腾讯云 EdgeOne 赞助。
+本项目的 CDN 加速与安全防护由腾讯云 EdgeOne 赞助。
 
 <p align="center">
-<a href="https://edgeone.ai/?from=github" target="_blank">
-<img src="assets/edgeone.png" width="200">
-</a>
+  <a href="https://edgeone.ai/?from=github" target="_blank">
+    <img src="assets/edgeone.png" width="200" alt="EdgeOne Logo">
+  </a>
 </p>
 
-特别感谢 [浪浪云](https://langlangy.cn/?i26c5a5) 和 [雨云](https://www.rainyun.com/NjM0NzQ1_) 赞助我们的公共服务器。
-也感谢 [林枫云](https://www.dkdun.cn/aff/RZGBFYSW) 对 EasyTier 的支持。
+特别感谢[浪浪云](https://langlangy.cn/?i26c5a5)和[雨云](https://www.rainyun.com/NjM0NzQ1_)赞助我们的公共服务器。
+同时感谢[林枫云](https://www.dkdun.cn/aff/RZGBFYSW)对 EasyTier 的支持。
 
 <p align="center">
 <a href="https://langlangy.cn/?i26c5a5" target="_blank">
@@ -341,7 +341,8 @@ EasyTier 在 [LGPL-3.0](https://github.com/EasyTier/EasyTier/blob/main/LICENSE) 
 </a>
 </p>
 
-如果您觉得 EasyTier 有帮助，请考虑赞助我们。软件开发和维护需要大量的时间和精力，您的赞助将帮助我们更好地维护和改进 EasyTier。
+
+如果您觉得 EasyTier 有帮助，请考虑赞助我们。软件开发和维护需要大量时间与精力，您的赞助将帮助我们更好地维护和改进 EasyTier。
 
 <p align="center">
 <img src="assets/wechat.png" width="200">
